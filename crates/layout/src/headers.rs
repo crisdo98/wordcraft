@@ -189,10 +189,11 @@ pub(crate) fn placed_cost_by(it: &Placed, limit: usize, cost: impl Fn(&Placed) -
     }
 }
 
-/// Whether a header laid out with the rendered body area grows past `body_top` and retrying
-/// with the declared margins (`margin_area: None`) produces a shorter layout. Both
-/// [`header_table_areas`] and [`headers_footers`] use this so body table avoidance matches the
-/// header actually drawn.
+/// Lays a header out with `frame` and returns the layout to keep: if `measured` is true and the
+/// header grows past `body_top`, retries with the declared margins (`margin_area: None`) and keeps
+/// that layout when it is shorter, restoring list counters and equation count for whichever layout
+/// is dropped. Both [`header_table_areas`] and [`headers_footers`] use this so body table avoidance
+/// matches the header actually drawn.
 fn lay_header_box<T>(
     ctx: &mut Ctx,
     frame: PageFrame<'_>,
